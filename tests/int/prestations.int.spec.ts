@@ -73,7 +73,7 @@ describe('Prestations page', () => {
     ])
   })
 
-  it('shows the steps of the home page and three questions before choosing, then the FAQ', () => {
+  it('shows the steps of the home page and three questions before choosing, unhighlighted and linked to the FAQ', () => {
     expect(layout).toContainEqual(projectSteps)
     const [questions] = layout.find((block) => block.blockType === 'faq')?.categories ?? []
     expect(questions?.items?.map(({ highlight, question }) => [question, highlight])).toEqual([

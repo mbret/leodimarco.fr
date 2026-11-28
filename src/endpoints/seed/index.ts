@@ -102,7 +102,7 @@ export const seed = async ({
   })
 
   // The FAQ links to the prestations page, which leads to the service pages, which link back to the
-  // FAQ: a new prestations page gets its links to the service pages once they exist
+  // FAQ: a new prestations page gets its links to the FAQ and the service pages once they exist
   const prestationsExisted = Boolean(await findPage('prestations'))
   const prestations = await ensurePage(prestationsPageData({ contact }))
 

@@ -16,7 +16,6 @@ const button = (page: Page, label: string, appearance: 'default' | 'outline') =>
   ...pageLink(page, label, appearance),
 })
 
-// Questions that Prestations also answers, before visitors choose a service
 export const notSuitedQuestion = {
   question: 'Dans quels cas la tricopigmentation n’est-elle pas adaptée ?',
   answer: richText(

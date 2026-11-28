@@ -3,9 +3,6 @@ import type { Page } from '@/payload-types'
 import { externalLink, INSTAGRAM_MESSAGE_URL, pageLink, WHATSAPP_URL } from './links'
 import { heading, paragraph, richText } from './richText'
 
-// Sections that the home page and Prestations share
-
-// From the first photos to the healed result
 export const projectSteps = {
   blockType: 'steps' as const,
   heading: 'De vos photos au résultat cicatrisé.',
@@ -33,7 +30,6 @@ export const projectSteps = {
   ],
 }
 
-// The green band that ends the page and asks for photos, WhatsApp first
 export const sendPhotosBand = (contact: Page) => ({
   blockType: 'cta' as const,
   style: 'band' as const,

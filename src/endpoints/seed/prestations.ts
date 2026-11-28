@@ -428,13 +428,11 @@ export const servicePagesData = ({
   }
 }
 
-// Card leading to a service's page, once the page exists
+// Link from a service's tile to its page, once the page exists
 const serviceLink = (page: Page | undefined, label: string) =>
   page ? { enableLink: true, ...pageLink(page, label, 'outline') } : {}
 
-// Prestations page: the services drawn in dots with their prices, how a project goes, the questions to
-// ask before choosing, and the band that asks for photos. A tile leads to its service's page and the
-// questions to the FAQ, once those pages exist.
+// Prestations page: an overview of the services, each tile leading to the service's page
 export const prestationsPageData = ({
   contact,
   faq,

@@ -85,7 +85,7 @@ const featuredReviews = [
   { rating: 5, text: 'Il est à l’écoute, soigneux, et très doué.', author: 'Mathieu' },
 ]
 
-// Button to a service's page, as on the Prestations cards
+// Link from an effect's tile to its service's page
 const serviceButton = (page: Page, label: string) => ({
   enableLink: true,
   ...pageLink(page, label, 'outline'),
