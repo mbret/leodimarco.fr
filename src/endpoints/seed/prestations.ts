@@ -428,8 +428,8 @@ export const servicePagesData = ({
   }
 }
 
-// Link to another page, once that page exists
-const linkTo = (page: Page | undefined, label: string) =>
+// Outline button to another page, left out until that page exists
+const buttonTo = (page: Page | undefined, label: string) =>
   page ? { enableLink: true, ...pageLink(page, label, 'outline') } : {}
 
 // Prestations page: an overview of the services, each tile leading to the service's page
@@ -465,21 +465,21 @@ export const prestationsPageData = ({
           illustration: 'shaved',
           description: 'Recréer l’apparence d’un crâne rasé de près.',
           price: 'À partir de 400 € · 3 séances en général',
-          ...linkTo(services?.effetRase, 'Découvrir l’effet rasé'),
+          ...buttonTo(services?.effetRase, 'Découvrir l’effet rasé'),
         },
         {
           title: 'Densification capillaire',
           illustration: 'density',
           description: 'Réduire visuellement la transparence du cuir chevelu.',
           price: 'À partir de 400 € · 3 séances en général',
-          ...linkTo(services?.densification, 'Découvrir la densification'),
+          ...buttonTo(services?.densification, 'Découvrir la densification'),
         },
         {
           title: 'Camouflage de cicatrices',
           illustration: 'scar',
           description: 'Atténuer visuellement une cicatrice du cuir chevelu.',
           price: 'À partir de 200 € · 2 séances en général',
-          ...linkTo(services?.camouflage, 'Découvrir le camouflage'),
+          ...buttonTo(services?.camouflage, 'Découvrir le camouflage'),
         },
       ],
     },
@@ -497,7 +497,7 @@ export const prestationsPageData = ({
         {
           title: 'Avant de choisir.',
           items: [sessionsQuestion, sessionLengthQuestion, notSuitedQuestion],
-          ...linkTo(faq, 'Voir toutes les questions fréquentes'),
+          ...buttonTo(faq, 'Voir toutes les questions fréquentes'),
         },
       ],
     },
