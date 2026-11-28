@@ -120,7 +120,7 @@ export const seed = async ({
     await payload.update({
       collection: 'pages',
       id: prestations.id,
-      data: prestationsPageData({ contact, services }),
+      data: prestationsPageData({ contact, faq, services }),
       depth: 0,
       req,
     })
