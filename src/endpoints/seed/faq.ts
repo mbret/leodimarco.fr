@@ -1,6 +1,6 @@
 import type { RequiredDataFromCollectionSlug } from 'payload'
 
-import type { Page } from '@/payload-types'
+import type { FAQBlock, Page } from '@/payload-types'
 
 import { pageLink } from './links'
 import { bulletList, heading, paragraph, richText } from './richText'
@@ -16,6 +16,8 @@ const button = (page: Page, label: string, appearance: 'default' | 'outline') =>
   ...pageLink(page, label, appearance),
 })
 
+type FAQItem = FAQBlock['categories'][number]['items'][number]
+
 export const notSuitedQuestion = {
   question: 'Dans quels cas la tricopigmentation n’est-elle pas adaptée ?',
   answer: richText(
@@ -26,7 +28,7 @@ export const notSuitedQuestion = {
       'Mon rôle est justement d’évaluer votre situation avec honnêteté pour vous dire clairement si cette solution est adaptée à votre cas, et dans quelles limites.',
     ),
   ),
-}
+} satisfies FAQItem
 
 export const sessionLengthQuestion = {
   question: 'Combien de temps dure une séance ?',
@@ -38,13 +40,10 @@ export const sessionLengthQuestion = {
       'En moyenne, une séance dure entre *2 et 5 heures*. Une petite zone ou une retouche peuvent être plus rapides, tandis qu’un travail plus complet demande naturellement plus de temps.',
     ),
   ),
-}
+} satisfies FAQItem
 
 export const sessionsQuestion = {
   question: 'Combien de séances faut-il ?',
-  highlight: true,
-  shortAnswer:
-    'Le plus souvent trois, de 2 à 5 heures chacune, pour construire le résultat étape par étape.',
   answer: richText(
     paragraph(
       'Le traitement se réalise généralement en plusieurs séances, le plus souvent *trois*.',
@@ -61,7 +60,7 @@ export const sessionsQuestion = {
       'les soins apportés après chaque séance',
     ),
   ),
-}
+} satisfies FAQItem
 
 // FAQ page content, from Léo's final FAQ document, closed by the contact call to action. Used by the seed and by the migration that
 // brings existing sites up to date.
@@ -212,7 +211,12 @@ export const faqPageData = ({ aPropos, contact, galerie, prestations }: LinkedPa
           title: 'Déroulement et résultat',
           items: [
             sessionLengthQuestion,
-            sessionsQuestion,
+            {
+              ...sessionsQuestion,
+              highlight: true,
+              shortAnswer:
+                'Le plus souvent trois, de 2 à 5 heures chacune, pour construire le résultat étape par étape.',
+            },
             {
               question: 'Est-ce dangereux ou douloureux ?',
               highlight: true,

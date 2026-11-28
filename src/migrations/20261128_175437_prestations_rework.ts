@@ -1,5 +1,7 @@
 import { type MigrateDownArgs, type MigrateUpArgs, sql } from '@payloadcms/db-vercel-postgres'
 
+import type { Page } from '@/payload-types'
+
 import { prestationsPageData } from '../endpoints/seed/prestations'
 
 // Rewrites the whole Prestations page from the seed data, unless the page has an unpublished
@@ -10,7 +12,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   const { rows } = await db.execute(sql`select 1 from pages limit 1`)
   if (rows.length === 0) return
 
-  const findPage = async (slug: string) =>
+  const findPage = async (slug: string): Promise<Page | undefined> =>
     (
       await payload.find({
         collection: 'pages',
@@ -34,7 +36,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   )
   if (!prestations || !contact) return
   if (prestations._status !== 'published') {
-    payload.logger.warn('The Prestations page has an unpublished draft: it keeps its content')
+    payload.logger.warn(
+      'The Prestations page has an unpublished draft, so it keeps its content. Publish or discard the draft, then rename this migration so that the next deploy rebuilds the page.',
+    )
     return
   }
 
@@ -44,10 +48,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
     data: prestationsPageData({
       contact,
       faq,
-      services:
-        effetRase && densification && camouflage
-          ? { effetRase, densification, camouflage }
-          : undefined,
+      services: { effetRase, densification, camouflage },
     }),
     depth: 0,
     req,

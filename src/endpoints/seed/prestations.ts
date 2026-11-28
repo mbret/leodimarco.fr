@@ -428,8 +428,8 @@ export const servicePagesData = ({
   }
 }
 
-// Link from a service's tile to its page, once the page exists
-const serviceLink = (page: Page | undefined, label: string) =>
+// Link to another page, once that page exists
+const linkTo = (page: Page | undefined, label: string) =>
   page ? { enableLink: true, ...pageLink(page, label, 'outline') } : {}
 
 // Prestations page: an overview of the services, each tile leading to the service's page
@@ -440,7 +440,7 @@ export const prestationsPageData = ({
 }: {
   contact: Page
   faq?: Page
-  services?: ServicePages
+  services?: Partial<ServicePages>
 }): PageData => ({
   slug: 'prestations',
   title: 'Prestations',
@@ -465,21 +465,21 @@ export const prestationsPageData = ({
           illustration: 'shaved',
           description: 'Recréer l’apparence d’un crâne rasé de près.',
           price: 'À partir de 400 € · 3 séances en général',
-          ...serviceLink(services?.effetRase, 'Découvrir l’effet rasé'),
+          ...linkTo(services?.effetRase, 'Découvrir l’effet rasé'),
         },
         {
           title: 'Densification capillaire',
           illustration: 'density',
           description: 'Réduire visuellement la transparence du cuir chevelu.',
           price: 'À partir de 400 € · 3 séances en général',
-          ...serviceLink(services?.densification, 'Découvrir la densification'),
+          ...linkTo(services?.densification, 'Découvrir la densification'),
         },
         {
           title: 'Camouflage de cicatrices',
           illustration: 'scar',
           description: 'Atténuer visuellement une cicatrice du cuir chevelu.',
           price: 'À partir de 200 € · 2 séances en général',
-          ...serviceLink(services?.camouflage, 'Découvrir le camouflage'),
+          ...linkTo(services?.camouflage, 'Découvrir le camouflage'),
         },
       ],
     },
@@ -496,14 +496,8 @@ export const prestationsPageData = ({
       categories: [
         {
           title: 'Avant de choisir.',
-          // Without the FAQ's highlight, which would put them on a green band above the others
-          items: [sessionsQuestion, sessionLengthQuestion, notSuitedQuestion].map(
-            ({ answer, question }) => ({ answer, question }),
-          ),
-          ...(faq && {
-            enableLink: true,
-            ...pageLink(faq, 'Voir toutes les questions fréquentes', 'outline'),
-          }),
+          items: [sessionsQuestion, sessionLengthQuestion, notSuitedQuestion],
+          ...linkTo(faq, 'Voir toutes les questions fréquentes'),
         },
       ],
     },

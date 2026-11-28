@@ -1,10 +1,10 @@
-import type { Page } from '@/payload-types'
+import type { CallToActionBlock, Page, StepsBlock } from '@/payload-types'
 
 import { externalLink, INSTAGRAM_MESSAGE_URL, pageLink, WHATSAPP_URL } from './links'
 import { heading, paragraph, richText } from './richText'
 
 export const projectSteps = {
-  blockType: 'steps' as const,
+  blockType: 'steps',
   heading: 'De vos photos au résultat cicatrisé.',
   items: [
     {
@@ -28,20 +28,21 @@ export const projectSteps = {
       text: 'Je regarde comment les pigments ont évolué et j’ajuste si nécessaire.',
     },
   ],
-}
+} satisfies StepsBlock
 
-export const sendPhotosBand = (contact: Page) => ({
-  blockType: 'cta' as const,
-  style: 'band' as const,
-  richText: richText(
-    heading('Envoyez-moi quelques photos.', 'h2'),
-    paragraph(
-      'Chaque cuir chevelu et chaque projet sont différents. J’étudie votre situation et je vous donne un premier avis.',
+export const sendPhotosBand = (contact: Page) =>
+  ({
+    blockType: 'cta',
+    style: 'band',
+    richText: richText(
+      heading('Envoyez-moi quelques photos.', 'h2'),
+      paragraph(
+        'Chaque cuir chevelu et chaque projet sont différents. J’étudie votre situation et je vous donne un premier avis.',
+      ),
     ),
-  ),
-  links: [
-    externalLink(WHATSAPP_URL, 'WhatsApp'),
-    externalLink(INSTAGRAM_MESSAGE_URL, 'Instagram', 'outline'),
-    pageLink(contact, 'Me contacter', 'outline'),
-  ],
-})
+    links: [
+      externalLink(WHATSAPP_URL, 'WhatsApp'),
+      externalLink(INSTAGRAM_MESSAGE_URL, 'Instagram', 'outline'),
+      pageLink(contact, 'Me contacter', 'outline'),
+    ],
+  }) satisfies CallToActionBlock
