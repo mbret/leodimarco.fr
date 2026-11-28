@@ -2,9 +2,10 @@ import type { RequiredDataFromCollectionSlug } from 'payload'
 
 import type { Page } from '@/payload-types'
 
-import { contactCta } from './contactCta'
+import { notSuitedQuestion, sessionLengthQuestion, sessionsQuestion } from './faq'
 import { pageLink } from './links'
 import { bulletList, checkList, heading, paragraph, richText, table } from './richText'
+import { projectSteps, sendPhotosBand } from './sections'
 
 type PageData = RequiredDataFromCollectionSlug<'pages'>
 
@@ -427,17 +428,19 @@ export const servicePagesData = ({
   }
 }
 
-// Card leading to a service's page, once the page exists
-const serviceLink = (page: Page | undefined, label: string) =>
+// Outline button to another page, left out until that page exists
+const buttonTo = (page: Page | undefined, label: string) =>
   page ? { enableLink: true, ...pageLink(page, label, 'outline') } : {}
 
-// Prestations page: an overview of the services, each card leading to the service's page
+// Prestations page: an overview of the services, each tile leading to the service's page
 export const prestationsPageData = ({
   contact,
+  faq,
   services,
 }: {
   contact: Page
-  services?: ServicePages
+  faq?: Page
+  services?: Partial<ServicePages>
 }): PageData => ({
   slug: 'prestations',
   title: 'Prestations',
@@ -446,7 +449,7 @@ export const prestationsPageData = ({
     type: 'lowImpact',
     dotPattern: true,
     richText: richText(
-      heading('Prestations'),
+      heading('Prestations.'),
       paragraph(
         'Chaque projet commence par un rendez-vous pour étudier votre situation, définir la ligne frontale et choisir la teinte.',
       ),
@@ -455,28 +458,50 @@ export const prestationsPageData = ({
   layout: [
     {
       blockType: 'services',
+      layout: 'drawings',
       items: [
         {
           title: 'Effet rasé',
+          illustration: 'shaved',
           description: 'Recréer l’apparence d’un crâne rasé de près.',
-          price: 'À partir de 400 €',
-          ...serviceLink(services?.effetRase, 'Découvrir l’effet rasé'),
+          price: 'À partir de 400 € · 3 séances en général',
+          ...buttonTo(services?.effetRase, 'Découvrir l’effet rasé'),
         },
         {
           title: 'Densification capillaire',
+          illustration: 'density',
           description: 'Réduire visuellement la transparence du cuir chevelu.',
-          price: 'À partir de 400 €',
-          ...serviceLink(services?.densification, 'Découvrir la densification'),
+          price: 'À partir de 400 € · 3 séances en général',
+          ...buttonTo(services?.densification, 'Découvrir la densification'),
         },
         {
           title: 'Camouflage de cicatrices',
+          illustration: 'scar',
           description: 'Atténuer visuellement une cicatrice du cuir chevelu.',
-          price: 'À partir de 200 €',
-          ...serviceLink(services?.camouflage, 'Découvrir le camouflage'),
+          price: 'À partir de 200 € · 2 séances en général',
+          ...buttonTo(services?.camouflage, 'Découvrir le camouflage'),
         },
       ],
     },
-    contactCta(contact),
+    section(
+      richText(
+        paragraph(
+          'Les tarifs « à partir de » correspondent à une petite zone ou à une petite cicatrice. Un devis précis est établi après échange.',
+        ),
+      ),
+    ),
+    projectSteps,
+    {
+      blockType: 'faq',
+      categories: [
+        {
+          title: 'Avant de choisir.',
+          items: [sessionsQuestion, sessionLengthQuestion, notSuitedQuestion],
+          ...buttonTo(faq, 'Voir toutes les questions fréquentes'),
+        },
+      ],
+    },
+    sendPhotosBand(contact),
   ],
   meta: {
     title: 'Prestations et tarifs',

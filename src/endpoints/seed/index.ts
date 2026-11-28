@@ -102,7 +102,7 @@ export const seed = async ({
   })
 
   // The FAQ links to the prestations page, which leads to the service pages, which link back to the
-  // FAQ: a new prestations page gets its links to the service pages once they exist
+  // FAQ: a new prestations page gets its links to the FAQ and the service pages once they exist
   const prestationsExisted = Boolean(await findPage('prestations'))
   const prestations = await ensurePage(prestationsPageData({ contact }))
 
@@ -120,7 +120,7 @@ export const seed = async ({
     await payload.update({
       collection: 'pages',
       id: prestations.id,
-      data: prestationsPageData({ contact, services }),
+      data: prestationsPageData({ contact, faq, services }),
       depth: 0,
       req,
     })

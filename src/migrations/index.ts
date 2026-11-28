@@ -41,6 +41,7 @@ import * as migration_20261127_170650_mockup_sections from './20261127_170650_mo
 import * as migration_20261127_173408_services_layout from './20261127_173408_services_layout'
 import * as migration_20261127_173500_home_rework from './20261127_173500_home_rework'
 import * as migration_20261127_193204_home_hairline_photo from './20261127_193204_home_hairline_photo'
+import * as migration_20261128_175437_prestations_rework from './20261128_175437_prestations_rework'
 
 export const migrations = [
   {
@@ -257,5 +258,10 @@ export const migrations = [
     up: migration_20261127_193204_home_hairline_photo.up,
     down: migration_20261127_193204_home_hairline_photo.down,
     name: '20261127_193204_home_hairline_photo',
+  },
+  {
+    up: migration_20261128_175437_prestations_rework.up,
+    down: migration_20261128_175437_prestations_rework.down,
+    name: '20261128_175437_prestations_rework',
   },
 ]

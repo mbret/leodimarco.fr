@@ -551,7 +551,7 @@ export interface ServicesBlock {
      */
     illustration?: ('shaved' | 'density' | 'scar') | null;
     /**
-     * Texte libre, par exemple « À partir de 80 € » ou « Sur devis ».
+     * Texte libre, par exemple « À partir de 80 € », « Sur devis » ou « À partir de 400 € · 3 séances en général ».
      */
     price?: string | null;
     enableLink?: boolean | null;

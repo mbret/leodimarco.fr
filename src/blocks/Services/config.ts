@@ -83,7 +83,8 @@ export const Services: Block = {
           type: 'text',
           label: 'Tarif',
           admin: {
-            description: 'Texte libre, par exemple « À partir de 80 € » ou « Sur devis ».',
+            description:
+              'Texte libre, par exemple « À partir de 80 € », « Sur devis » ou « À partir de 400 € · 3 séances en général ».',
           },
         },
         // Button at the bottom of the card, usually to the service's own page

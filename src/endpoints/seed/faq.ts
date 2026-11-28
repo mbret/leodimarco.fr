@@ -1,6 +1,6 @@
 import type { RequiredDataFromCollectionSlug } from 'payload'
 
-import type { Page } from '@/payload-types'
+import type { FAQBlock, Page } from '@/payload-types'
 
 import { pageLink } from './links'
 import { bulletList, heading, paragraph, richText } from './richText'
@@ -15,6 +15,52 @@ const button = (page: Page, label: string, appearance: 'default' | 'outline') =>
   enableLink: true,
   ...pageLink(page, label, appearance),
 })
+
+type FAQItem = FAQBlock['categories'][number]['items'][number]
+
+export const notSuitedQuestion = {
+  question: 'Dans quels cas la tricopigmentation n’est-elle pas adaptée ?',
+  answer: richText(
+    paragraph(
+      'Elle peut être déconseillée lorsque les attentes sont irréalistes, lorsque le cuir chevelu présente une irritation active, ou lorsque le rendu recherché ne peut pas être obtenu de façon crédible.',
+    ),
+    paragraph(
+      'Mon rôle est justement d’évaluer votre situation avec honnêteté pour vous dire clairement si cette solution est adaptée à votre cas, et dans quelles limites.',
+    ),
+  ),
+} satisfies FAQItem
+
+export const sessionLengthQuestion = {
+  question: 'Combien de temps dure une séance ?',
+  answer: richText(
+    paragraph(
+      'La durée d’une séance dépend toujours du cas, de la zone à traiter et du niveau de précision nécessaire.',
+    ),
+    paragraph(
+      'En moyenne, une séance dure entre *2 et 5 heures*. Une petite zone ou une retouche peuvent être plus rapides, tandis qu’un travail plus complet demande naturellement plus de temps.',
+    ),
+  ),
+} satisfies FAQItem
+
+export const sessionsQuestion = {
+  question: 'Combien de séances faut-il ?',
+  answer: richText(
+    paragraph(
+      'Le traitement se réalise généralement en plusieurs séances, le plus souvent *trois*.',
+    ),
+    paragraph(
+      'Cette progression permet de construire le résultat étape par étape, d’observer la réaction de la peau et d’ajuster la densité, la teinte ou certaines zones si nécessaire.',
+    ),
+    paragraph('Le nombre de rendez-vous peut varier selon :'),
+    bulletList(
+      'la surface à traiter',
+      'le type de peau',
+      'le résultat recherché',
+      'la réaction de la peau au pigment',
+      'les soins apportés après chaque séance',
+    ),
+  ),
+} satisfies FAQItem
 
 // FAQ page content, from Léo's final FAQ document, closed by the contact call to action. Used by the seed and by the migration that
 // brings existing sites up to date.
@@ -157,55 +203,19 @@ export const faqPageData = ({ aPropos, contact, galerie, prestations }: LinkedPa
                 ),
               ),
             },
-            {
-              question: 'Dans quels cas la tricopigmentation n’est-elle pas adaptée ?',
-              answer: richText(
-                paragraph(
-                  'Elle peut être déconseillée lorsque les attentes sont irréalistes, lorsque le cuir chevelu présente une irritation active, ou lorsque le rendu recherché ne peut pas être obtenu de façon crédible.',
-                ),
-                paragraph(
-                  'Mon rôle est justement d’évaluer votre situation avec honnêteté pour vous dire clairement si cette solution est adaptée à votre cas, et dans quelles limites.',
-                ),
-              ),
-            },
+            notSuitedQuestion,
           ],
           ...button(prestations, 'Voir les prestations', 'outline'),
         },
         {
           title: 'Déroulement et résultat',
           items: [
+            sessionLengthQuestion,
             {
-              question: 'Combien de temps dure une séance ?',
-              answer: richText(
-                paragraph(
-                  'La durée d’une séance dépend toujours du cas, de la zone à traiter et du niveau de précision nécessaire.',
-                ),
-                paragraph(
-                  'En moyenne, une séance dure entre *2 et 5 heures*. Une petite zone ou une retouche peuvent être plus rapides, tandis qu’un travail plus complet demande naturellement plus de temps.',
-                ),
-              ),
-            },
-            {
-              question: 'Combien de séances faut-il ?',
+              ...sessionsQuestion,
               highlight: true,
               shortAnswer:
                 'Le plus souvent trois, de 2 à 5 heures chacune, pour construire le résultat étape par étape.',
-              answer: richText(
-                paragraph(
-                  'Le traitement se réalise généralement en plusieurs séances, le plus souvent *trois*.',
-                ),
-                paragraph(
-                  'Cette progression permet de construire le résultat étape par étape, d’observer la réaction de la peau et d’ajuster la densité, la teinte ou certaines zones si nécessaire.',
-                ),
-                paragraph('Le nombre de rendez-vous peut varier selon :'),
-                bulletList(
-                  'la surface à traiter',
-                  'le type de peau',
-                  'le résultat recherché',
-                  'la réaction de la peau au pigment',
-                  'les soins apportés après chaque séance',
-                ),
-              ),
             },
             {
               question: 'Est-ce dangereux ou douloureux ?',
